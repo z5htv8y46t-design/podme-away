@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15191f">
+<title>Podme Away</title>
+<link rel="apple-touch-icon" href="https://img.icons8.com/color/180/palm-tree.png">
+<link rel="icon" type="image/png" href="https://img.icons8.com/color/180/palm-tree.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+    background: #15191f; color: #f5f5f0; font: 16px/1.5 -apple-system, system-ui, sans-serif; text-align: center; }
+  main { max-width: 22rem; }
+  img { width: 96px; height: 96px; border-radius: 22px; background: #fff; padding: 8px; box-sizing: border-box; }
+  h1 { margin: 16px 0 4px; font-size: 1.5rem; }
+  p { color: #c0c0c0; margin: 8px 0; }
+  a.go { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 9999px; background: #75eaf1; color: #15191f; font-weight: 600; text-decoration: none; }
+  ol { text-align: left; color: #c0c0c0; padding-left: 1.2rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main id="m">
+  <img src="https://img.icons8.com/color/180/palm-tree.png" alt="">
+  <h1>Podme Away</h1>
+  <p>Opens the Podme Leave Planner.</p>
+  <a class="go" id="go" href="#">Open the planner</a>
+  <ol>
+    <li>Tap Share in Safari</li>
+    <li>Choose Add to Home Screen</li>
+    <li>Open it from your home screen</li>
+  </ol>
+</main>
+<script>
+  // The planner (Google Apps Script, ?ui=mobile = the phone version).
+  var APP = 'https://script.google.com/macros/s/AKfycbyGX0bzAlqaHk-munKFu1uDtcIiU6emQMBiR0On13dcjYf9h_SKLTP5tD7U3cLlgIqC6Q/exec?ui=mobile';
+  document.getElementById('go').href = APP;
+  // Plain visit: stay here, so "Add to Home Screen" captures THIS page and its icon.
+  // From the home-screen tile (manifest start_url has ?go=1, or standalone mode): go straight to the planner.
+  if (location.search.indexOf('go=1') >= 0 || navigator.standalone === true) location.replace(APP);
+</script>
+</body>
+</html>

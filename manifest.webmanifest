@@ -1,0 +1,10 @@
+{
+  "name": "Podme Away",
+  "short_name": "Podme Away",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#15191f",
+  "theme_color": "#15191f",
+  "icons": [{ "src": "https://img.icons8.com/color/180/palm-tree.png", "sizes": "180x180", "type": "image/png" }]
+}
